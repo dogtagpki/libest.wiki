@@ -1,0 +1,7 @@
+= Overview =
+
+This repository contains changes to libEST to support link:https://github.com/dogtagpki/pki[Dogtag PKI]. The changes may or may not be merged upstream. For general usage please use the upstream link:https://github.com/cisco/libest[cisco/libest] instead.
+
+PKI-specific changes are stored in the following branches:
+
+* link:https://github.com/dogtagpki/libest/tree/v3.2.0-pki[v3.2.0-pki] (based on link:https://github.com/cisco/libest/tree/r3.2.0[r3.2.0])
