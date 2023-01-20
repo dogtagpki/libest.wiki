@@ -57,6 +57,7 @@ $ podman exec -e EST_OPENSSL_CACERT=cacert.pem client estclient \
     -h 4me2Test
 ----
 
+The certificate chain will be stored in `cert-0-0.pkcs7`.
 To convert the certificate chain into DER format:
 
 ----
