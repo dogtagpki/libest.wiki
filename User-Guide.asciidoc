@@ -1,0 +1,71 @@
+= Using libEST =
+
+== Installation ==
+
+----
+$ dnf copr enable @pki/libest
+$ dnf install libest
+----
+
+== Getting CA Certificate ==
+
+----
+$ curl -o cacert.p7 -k https://pki.example.com:8443/.well-known/est/cacerts
+$ openssl base64 -d --in cacert.p7 --out cacert.p7.der
+$ openssl pkcs7 --in cacert.p7.der -inform DER -print_certs -out cacert.pem
+----
+
+== Enrollment ==
+
+----
+$ EST_OPENSSL_CACERT=cacert.pem estclient \
+    -e \
+    -s pki.example.com \
+    -p 8443 \
+    --common-name client.example.com \
+    -o . \
+    -u alice \
+    -h 4me2Test
+$ openssl base64 -d --in cert-0-0.pkcs7 --out cert-0-0.pkcs7.der
+$ openssl pkcs7 -in cert-0-0.pkcs7.der -inform DER -print_certs -out cert.pem
+$ openssl x509 -in cert.pem -noout -subject -issuer
+----
+
+= Using libEST Container =
+
+== Installation ==
+
+----
+$ podman run \
+    --name client \
+    --hostname client.example.com \
+    --network example \
+    --network-alias client.example.com \
+    -it \
+    --detach \
+    quay.io/dogtagpki/libest
+----
+
+== Getting CA Certificate ==
+
+----
+$ podman exec client curl -o cacert.p7 -k https://pki.example.com:8443/.well-known/est/cacerts
+$ podman exec client openssl base64 -d --in cacert.p7 --out cacert.p7.der
+$ podman exec client openssl pkcs7 --in cacert.p7.der -inform DER -print_certs -out cacert.pem
+----
+
+== Enrollment ==
+
+----
+$ podman exec -e EST_OPENSSL_CACERT=cacert.pem client estclient \
+    -e \
+    -s pki.example.com \
+    -p 8443 \
+    --common-name client.example.com \
+    -o . \
+    -u alice \
+    -h 4me2Test
+$ podman exec client openssl base64 -d --in cert-0-0.pkcs7 --out cert-0-0.pkcs7.der
+$ podman exec client openssl pkcs7 -in cert-0-0.pkcs7.der -inform DER -print_certs -out cert.pem
+$ podman exec client openssl x509 -in cert.pem -noout -subject -issuer
+----
