@@ -8,4 +8,14 @@ PKI-specific changes are stored in the following branches:
 
 = Releases =
 
-Fedora builds are available from link:https://copr.fedorainfracloud.org/coprs/g/pki/libest[@pki/libest] COPR repository.
+Fedora/EPEL/CentOS packages are available from:
+
+* link:https://copr.fedorainfracloud.org/coprs/g/pki/libest[@pki/libest]
+
+Container images are available from:
+
+* link:https://quay.io/repository/dogtagpki/libest[quay.io/repository/dogtagpki/libest]
+
+= Documentation =
+
+* link:User-Guide[User Guide]
