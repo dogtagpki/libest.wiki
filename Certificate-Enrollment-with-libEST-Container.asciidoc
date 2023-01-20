@@ -53,8 +53,8 @@ $ podman exec -e EST_OPENSSL_CACERT=cacert.pem client estclient \
     -p 8443 \
     --common-name client.example.com \
     -o . \
-    -u alice \
-    -h 4me2Test
+    -u <username> \
+    -h <password>
 ----
 
 The certificate chain will be stored in `cert-0-0.pkcs7`.
