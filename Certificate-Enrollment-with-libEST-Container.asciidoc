@@ -73,5 +73,5 @@ $ podman exec client openssl pkcs7 -in cert-0-0.pkcs7.der -inform DER -print_cer
 To inspect the certificates:
 
 ----
-$ openssl x509 -in cert.pem -text -noout
+$ podman exec client openssl x509 -in cert.pem -text -noout
 ----
