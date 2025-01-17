@@ -68,3 +68,16 @@ To inspect the certificates:
 ----
 $ openssl x509 -in cert.pem -text -noout
 ----
+
+To authenticate the client to EST server using a certificate (to be configured in the realm),
+the enrollment command is:
+----
+$ EST_OPENSSL_CACERT=cacert.pem estclient \
+    -e \
+    -s pki.example.com \
+    -p 8443 \
+    --common-name client.example.com \
+    -o . \
+    -c cert.pem \
+    -k key.pem
+----
